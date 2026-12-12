@@ -276,6 +276,7 @@ a:hover {{ color:#b3261e; }}
 .about summary::-webkit-details-marker {{ display:none; }}
 .about summary::before {{ content:"▸ "; font-size:.8em; }}
 .about[open] summary::before {{ content:"▾ "; }}
+.about .links {{ font-style:normal; }}
 .pick {{ margin:22px 0 4px; font-size:.95rem; }}
 .pick summary {{ cursor:pointer; list-style:none; display:inline-block; border-bottom:1px solid currentColor; }}
 .pick summary::-webkit-details-marker {{ display:none; }}
@@ -297,14 +298,16 @@ a:hover {{ color:#b3261e; }}
 .join {{ margin:18px 0 24px; }}
 .join label {{ display:block; font-style:italic; margin-bottom:6px; }}
 .join div {{ display:flex; gap:8px; }}
-.join input {{ flex:1; min-width:0; font:inherit; font-size:1rem; padding:6px 8px; border:1px solid #111; border-radius:0; background:transparent; color:inherit; }}
+.join input {{ flex:1; min-width:0; font:inherit; font-size:1rem; padding:4px 2px; border:0; border-bottom:1px solid #999; border-radius:0; background:transparent; color:inherit; }}
+.join input:focus {{ outline:0; border-color:#111; }}
 .join button {{ font:600 .8rem ui-monospace, Menlo, Consolas, monospace; padding:0 14px; border:1px solid #111; border-radius:0; background:#111; color:#fff; cursor:pointer; }}
 .join .msg {{ font:.78rem ui-monospace, Menlo, Consolas, monospace; color:#666; min-height:1.2em; margin:6px 0 0; }}
 footer {{ margin-top:28px; padding-top:10px; border-top:1px solid #111; font:.78rem/1.6 ui-monospace, Menlo, Consolas, monospace; color:#666; }}
 @media (prefers-color-scheme: dark) {{
   body {{ background:#111; color:#ddd; }} .who, footer, .links {{ color:#999; }} footer {{ border-color:#ddd; }}
   .month, a:hover {{ color:#ff8a80; }} .pick .clear {{ color:#999; }}
-  .join input, .join button {{ border-color:#ddd; }} .join button {{ background:#ddd; color:#111; }}
+  .join input, .join button {{ border-color:#666; }} .join input:focus {{ border-color:#ddd; }}
+  .join button {{ border-color:#ddd; background:#ddd; color:#111; }}
   .pick .menu {{ border-color:#ddd; }}
 }}
 </style></head>
