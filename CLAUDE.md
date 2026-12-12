@@ -4,7 +4,7 @@ A static site that merges the writing club's Substack RSS feeds into one page an
 
 ## How it works
 - `config.json`: title, tagline, the list of feeds, and the sign-up form settings (`form_post_url`, `form_entry`, `sheet_csv_url`).
-- Writers come from `feeds` in the config plus approved rows of a published Google Sheet (env `SHEET_CSV_URL`, a column whose header contains "substack"/"url", and an "Approved" column).
+- Writers come from `feeds` in the config plus approved rows of a published Google Sheet (env `SHEET_CSV_URL`, a column whose header contains "substack"/"url", and an "Approved" column). The same column doubles as opt-out: a value in `REMOVE_VALUES` (`build.py`) excludes that URL from the build even if it's hardcoded in `feeds` or was previously approved. Same paste box both ways - an existing member opts out by pasting their own link, then the admin types e.g. `remove` instead of `yes`.
 - `data/posts.json` archives every post ever seen, keyed by link, so the archive outlives each feed's roughly 20-item window. Posts from writers no longer listed are dropped.
 - The "paste your Substack" box POSTs to Google Forms' `formResponse` with `mode: 'no-cors'` (no response is readable; success can only be checked in the Sheet).
 - The writer filter is a `<details>` checklist; the selection is saved in localStorage.

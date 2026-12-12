@@ -49,6 +49,10 @@ the roughly 20 posts each Substack feed holds.
 To approve someone, type `yes` in their Approved cell. They show up after the next build.
 To remove someone, clear the cell. Their posts disappear from the site after the next build.
 
+Anyone can opt out, including the writers listed directly in `feeds` in `config.json`: have them
+paste their own Substack link into the same box, then type `remove` (instead of `yes`) in their
+Approved cell. That excludes them from the next build even though they're in `config.json`.
+
 Accepted link formats: `name.substack.com`, `open.substack.com/pub/name`, `substack.com/@name`,
 or a custom domain.
 

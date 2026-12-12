@@ -85,29 +85,44 @@ def feed_url(raw):
     return f"https://{host}/feed"
 
 
+APPROVE_VALUES = {"yes", "y", "true", "x", "✓", "approved"}
+REMOVE_VALUES = {"no", "n", "remove", "opt-out", "opt out", "optout", "stop"}
+
+
 def sheet_feeds(csv_url):
-    """Approved Substack URLs from a published Google Sheet (CSV)."""
+    """(approved, opted_out) Substack URLs from a published Google Sheet (CSV).
+
+    Same box, same "Approved" column, in both directions: typing one of
+    APPROVE_VALUES adds a row's URL; typing one of REMOVE_VALUES (an existing
+    member pasting their own link to ask out) excludes it, overriding both a
+    config.json listing and a prior approval.
+    """
     if not csv_url:
-        return []
+        return [], []
     try:
         text = fetch(csv_url).decode("utf-8-sig")
     except Exception as e:
         print(f"! sheet: {e}", file=sys.stderr)
-        return []
+        return [], []
     rows = list(csv.reader(io.StringIO(text)))
     if not rows:
-        return []
+        return [], []
     head = [h.strip().lower() for h in rows[0]]
     url_col = next((i for i, h in enumerate(head) if "substack" in h or "url" in h or "link" in h), None)
     ok_col = next((i for i, h in enumerate(head) if "approved" in h), None)
     if url_col is None or ok_col is None:
         print("! sheet needs a Substack/URL column and an 'Approved' column", file=sys.stderr)
-        return []
-    out = []
+        return [], []
+    approved, opted_out = [], []
     for r in rows[1:]:
-        if len(r) > max(url_col, ok_col) and r[ok_col].strip().lower() in {"yes", "y", "true", "x", "✓", "approved"}:
-            out.append(r[url_col])
-    return out
+        if len(r) <= max(url_col, ok_col):
+            continue
+        status = r[ok_col].strip().lower()
+        if status in APPROVE_VALUES:
+            approved.append(r[url_col])
+        elif status in REMOVE_VALUES:
+            opted_out.append(r[url_col])
+    return approved, opted_out
 
 
 # ---------- parsing ----------
@@ -341,8 +356,10 @@ def render_rss(cfg, posts, built, limit=50):
 
 def main():
     cfg = load_config()
-    raw = cfg.get("feeds", []) + sheet_feeds(os.environ.get("SHEET_CSV_URL") or cfg.get("sheet_csv_url"))
-    feeds = list(dict.fromkeys(f for f in map(feed_url, raw) if f))
+    approved, opted_out = sheet_feeds(os.environ.get("SHEET_CSV_URL") or cfg.get("sheet_csv_url"))
+    raw = cfg.get("feeds", []) + approved
+    excluded = {u for u in map(feed_url, opted_out) if u}
+    feeds = list(dict.fromkeys(f for f in map(feed_url, raw) if f and f not in excluded))
 
     archive = {}
     if os.path.exists(ARCHIVE):
