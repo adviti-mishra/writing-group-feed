@@ -316,7 +316,8 @@ footer {{ margin-top:28px; padding-top:10px; border-top:1px solid #111; font:.78
 <h1>{title}</h1>
 {tagline}
 {links}
-{f'<div class="joinwrap">{join_box}{leave_box}</div>' if join_box or leave_box else ''}
+{f'<details class="about"><summary>Want to join or opt out?</summary>'
+ f'<div class="joinwrap">{join_box}{leave_box}</div></details>' if join_box or leave_box else ''}
 <details class="pick"><summary>Reading: everyone</summary>
 <div class="menu">{boxes}<button class="clear" type="button">show everyone</button></div></details>
 <main>{''.join(rows) or '<p>Nothing yet.</p>'}</main>
