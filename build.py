@@ -295,7 +295,8 @@ a:hover {{ color:#b3261e; }}
 .day {{ font:.78rem/1.9 ui-monospace, Menlo, Consolas, monospace; color:#888; }}
 .who {{ color:#666; }}
 .hidden {{ display:none; }}
-.join {{ margin:18px 0 24px; }}
+.joinwrap {{ display:flex; flex-wrap:wrap; gap:28px; margin:18px 0 24px; }}
+.join {{ flex:1 1 220px; margin:0; }}
 .join label {{ display:block; font-style:italic; margin-bottom:6px; }}
 .join div {{ display:flex; gap:8px; }}
 .join input {{ flex:1; min-width:0; font:inherit; font-size:1rem; padding:4px 2px; border:0; border-bottom:1px solid #999; border-radius:0; background:transparent; color:inherit; }}
@@ -315,8 +316,7 @@ footer {{ margin-top:28px; padding-top:10px; border-top:1px solid #111; font:.78
 <h1>{title}</h1>
 {tagline}
 {links}
-{join_box}
-{leave_box}
+{f'<div class="joinwrap">{join_box}{leave_box}</div>' if join_box or leave_box else ''}
 <details class="pick"><summary>Reading: everyone</summary>
 <div class="menu">{boxes}<button class="clear" type="button">show everyone</button></div></details>
 <main>{''.join(rows) or '<p>Nothing yet.</p>'}</main>
