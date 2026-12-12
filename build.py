@@ -254,10 +254,10 @@ def render_page(cfg, pubs, posts, built):
               f'RSS reader app like NetNewsWire. The downside is that Substack does not track engagement '
               f'metrics for Substack posts read outside its app or email (sigh). The workaround: this '
               f'page simply subscribes to everyone’s RSS feed. However, instead of rendering the post '
-              f'within this page, it hyperlinks the original Substack posts.</p></details>'
-              f'<p class="links">P.S.: For those who use RSS reader apps, I created an RSS feed for this '
-              f'page (accomplishing the same thing). You can use <a href="feed.xml">this link</a>'
-              f'{join}.</p>')
+              f'within this page, it hyperlinks the original Substack posts.</p></details>')
+    ps = (f'<p class="links">P.S.: For those who use RSS reader apps, I created an RSS feed for this '
+          f'page (accomplishing the same thing). You can use <a href="feed.xml">this link</a>'
+          f'{join}.</p>')
     return f"""<!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -272,7 +272,7 @@ a {{ color:inherit; }}
 a:hover {{ color:#b3261e; }}
 .links {{ margin:16px 0 0; font-style:italic; color:#666; }}
 .about {{ margin:16px 0 0; }}
-.about summary {{ cursor:pointer; list-style:none; display:inline-block; border-bottom:1px solid currentColor; }}
+.about summary {{ cursor:pointer; list-style:none; display:inline-block; }}
 .about summary::-webkit-details-marker {{ display:none; }}
 .about summary::before {{ content:"▸ "; font-size:.8em; }}
 .about[open] summary::before {{ content:"▾ "; }}
@@ -318,6 +318,7 @@ footer {{ margin-top:28px; padding-top:10px; border-top:1px solid #111; font:.78
 {links}
 {f'<details class="about"><summary>Want to join or opt out?</summary>'
  f'<div class="joinwrap">{join_box}{leave_box}</div></details>' if join_box or leave_box else ''}
+{ps}
 <details class="pick"><summary>Reading: everyone</summary>
 <div class="menu">{boxes}<button class="clear" type="button">show everyone</button></div></details>
 <main>{''.join(rows) or '<p>Nothing yet.</p>'}</main>
