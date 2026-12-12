@@ -33,4 +33,17 @@ jobs:
           git config user.name "feed-bot"
           git config user.email "feed-bot@users.noreply.github.com"
           git add docs data
-          git diff --cached --quiet || (git commit -m "Update feed $(date -u +%F\ %H:%M)" && git push)
+          if git diff --cached --quiet; then
+            echo "nothing changed"
+            exit 0
+          fi
+          git commit -m "Update feed $(date -u +%F\ %H:%M)"
+          # The concurrency group above should keep runs serialized, but if
+          # another push landed in the gap anyway, rebase onto it and retry
+          # rather than failing the whole build over an identical commit.
+          for i in 1 2 3; do
+            git push && exit 0
+            git fetch origin main
+            git rebase origin/main || exit 1
+          done
+          exit 1
