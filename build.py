@@ -241,8 +241,8 @@ a:hover {{ color:#b3261e; }}
 .about {{ margin:16px 0 0; }}
 .about summary {{ cursor:pointer; list-style:none; display:inline-block; border-bottom:1px solid currentColor; }}
 .about summary::-webkit-details-marker {{ display:none; }}
-.about summary::after {{ content:" ▾"; font-size:.8em; }}
-.about[open] summary::after {{ content:" ▴"; }}
+.about summary::before {{ content:"▸ "; font-size:.8em; }}
+.about[open] summary::before {{ content:"▾ "; }}
 .pick {{ margin:22px 0 4px; font-size:.95rem; }}
 .pick summary {{ cursor:pointer; list-style:none; display:inline-block; border-bottom:1px solid currentColor; }}
 .pick summary::-webkit-details-marker {{ display:none; }}
