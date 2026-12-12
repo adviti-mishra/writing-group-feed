@@ -13,6 +13,8 @@ import json
 import os
 import re
 import sys
+import time
+import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
@@ -40,15 +42,25 @@ def load_config():
         return json.load(f)
 
 
-def fetch(url, timeout=20, via_relay=False):
+def fetch(url, timeout=20, via_relay=False, retries=3):
     headers = {"User-Agent": UA}
     target = url
     if via_relay and RELAY_URL and url.startswith("http"):
         target = f"{RELAY_URL}?url={quote(url, safe='')}"
         headers["X-Relay-Key"] = RELAY_KEY
     req = urllib.request.Request(target, headers=headers)
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return r.read()
+    for attempt in range(retries + 1):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return r.read()
+        except urllib.error.HTTPError as e:
+            # Fetching 13 feeds through one relay in quick succession can
+            # trip Substack's rate limit; back off and retry rather than
+            # treating a 429 as a dead feed.
+            if e.code == 429 and attempt < retries:
+                time.sleep(2 * (attempt + 1))
+                continue
+            raise
 
 
 def feed_url(raw):
@@ -323,7 +335,9 @@ def main():
             archive = {p["link"]: p for p in json.load(f)}
 
     pubs, failed = [], []
-    for url in feeds:
+    for i, url in enumerate(feeds):
+        if i and url.startswith("http"):
+            time.sleep(0.5)  # spread requests out so the relay doesn't trip Substack's rate limit
         try:
             pub, posts = parse_feed(fetch(url, via_relay=True), url)
         except Exception as e:
