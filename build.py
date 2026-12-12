@@ -206,19 +206,26 @@ def render_page(cfg, pubs, posts, built):
         join = f' &middot; <a href="{esc(cfg["form_url"])}">add your substack</a>'
     else:
         join_box = ""
-    links = (f'<p class="links">The Substack feed is getting algorithmic. This is my attempt to cut '
-              f"through the noise, so we can more easily discover and read each other's writing.</p>"
-              f'<p class="links">Substack publishes an RSS feed for every publication containing its '
-              f'most recent posts (you can see yours by adding "/feed" to your publication URL). You can '
-              f"paste someone's RSS feed link into an RSS reader app to read their posts in your own feed "
-              f"(I use NetNewsWire). The thing I don't like about that for Substack is it does not "
-              f"contribute to the view metrics Substack tracks for a publication. My lightweight solution "
-              f'to this is creating this page.</p>'
-              f"<p class=\"links\">This page is constructed by subscribing to everyone's RSS feed, but "
-              f"hyperlinking to everyone's post. I created an RSS feed of this page, so that if you copy "
-              f"and paste it into your reader, you can see a feed of people's posts that hyperlink back to "
-              f'the original. You can copy and paste <a href="feed.xml">this link</a> into your '
-              f'favorite reader app. Alternatively, you can just use this page{join}.</p>')
+    links = (f'<p class="links">“I hate algorithmic feeds, but want to easily discover and support '
+              f'Substack posts written by Olive Tree members”</p>'
+              f'<p class="links">My Substack feed feels algorithmic. This page is my attempt to cut '
+              f'through the noise.</p>'
+              f'<p class="links">It is basically a feed that’s continually updated with every Substack '
+              f'post made by an Olive Tree member.</p>'
+              f'<p class="links">How this works?</p>'
+              f'<p class="links">First, let’s understand what an RSS feed is: Substack publishes an RSS '
+              f'feed for every publication’s most recent posts (you can see yours by adding "/feed" to '
+              f'your publication URL). You can read someone’s posts in a distraction-free environment by '
+              f'pasting their RSS feed URL into an RSS reader app like NetNewsWire. The downside is that '
+              f'Substack does not track engagement metrics for Substack posts read outside its app or '
+              f'email (sigh).</p>'
+              f'<p class="links">This page is constructed by simply subscribing to everyone’s RSS feed. '
+              f'However, instead of rendering the post within this page, it hyperlinks the original '
+              f'Substack posts. This way, you can discover writing by Olive Tree members and support '
+              f'their Substack posts without getting pulled in ten directions by the algorithm.</p>'
+              f'<p class="links">For those who use RSS reader apps, I created an RSS feed for this page. '
+              f'You can copy and paste <a href="feed.xml">this link</a> into your favorite reader app'
+              f'{join}.</p>')
     return f"""<!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
