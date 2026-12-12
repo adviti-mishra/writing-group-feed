@@ -208,23 +208,22 @@ def render_page(cfg, pubs, posts, built):
         join_box = ""
     links = (f'<p class="links">“I hate algorithmic feeds, but want to easily discover and support '
               f'Substack posts written by Olive Tree members”</p>'
-              f'<p class="links">My Substack feed feels algorithmic. This page is my attempt to cut '
-              f'through the noise.</p>'
-              f'<p class="links">It is basically a feed that’s continually updated with every Substack '
-              f'post made by an Olive Tree member.</p>'
-              f'<p class="links">How this works?</p>'
-              f'<p class="links">First, let’s understand what an RSS feed is: Substack publishes an RSS '
-              f'feed for every publication’s most recent posts (you can see yours by adding "/feed" to '
-              f'your publication URL). You can read someone’s posts in a distraction-free environment by '
-              f'pasting their RSS feed URL into an RSS reader app like NetNewsWire. The downside is that '
-              f'Substack does not track engagement metrics for Substack posts read outside its app or '
-              f'email (sigh).</p>'
-              f'<p class="links">This page is constructed by simply subscribing to everyone’s RSS feed. '
-              f'However, instead of rendering the post within this page, it hyperlinks the original '
-              f'Substack posts. This way, you can discover writing by Olive Tree members and support '
-              f'their Substack posts without getting pulled in ten directions by the algorithm.</p>'
-              f'<p class="links">For those who use RSS reader apps, I created an RSS feed for this page. '
-              f'You can copy and paste <a href="feed.xml">this link</a> into your favorite reader app'
+              f'<p class="links">In my opinion: Substack is increasingly feeling algorithmic. Here is my '
+              f'lightweight attempt to cut through the noise.</p>'
+              f'<details class="about"><summary>What is this?</summary>'
+              f'<p class="links">This page is a feed that’s continually updated with links to Substack '
+              f'posts by Olive Tree members. This way, you can discover writing here and support them on '
+              f'Substack easily.</p></details>'
+              f'<details class="about"><summary>How this works?</summary>'
+              f'<p class="links">Substack publishes an RSS feed for every publication’s ~20 most recent '
+              f'posts (you can see yours by adding "/feed" to your publication URL). You can read '
+              f'someone’s posts in a distraction-free environment by pasting their RSS feed URL into an '
+              f'RSS reader app like NetNewsWire. The downside is that Substack does not track engagement '
+              f'metrics for Substack posts read outside its app or email (sigh). The workaround: this '
+              f'page simply subscribes to everyone’s RSS feed. However, instead of rendering the post '
+              f'within this page, it hyperlinks the original Substack posts.</p></details>'
+              f'<p class="links">P.S.: For those who use RSS reader apps, I created an RSS feed for this '
+              f'page (accomplishing the same thing). You can use <a href="feed.xml">this link</a>'
               f'{join}.</p>')
     return f"""<!DOCTYPE html>
 <html lang="en"><head>
@@ -239,6 +238,11 @@ h1 {{ font-size:1.6rem; font-weight:normal; margin:0; }}
 a {{ color:inherit; }}
 a:hover {{ color:#b3261e; }}
 .links {{ margin:16px 0 0; font-style:italic; color:#666; }}
+.about {{ margin:16px 0 0; }}
+.about summary {{ cursor:pointer; list-style:none; display:inline-block; border-bottom:1px solid currentColor; }}
+.about summary::-webkit-details-marker {{ display:none; }}
+.about summary::after {{ content:" ▾"; font-size:.8em; }}
+.about[open] summary::after {{ content:" ▴"; }}
 .pick {{ margin:22px 0 4px; font-size:.95rem; }}
 .pick summary {{ cursor:pointer; list-style:none; display:inline-block; border-bottom:1px solid currentColor; }}
 .pick summary::-webkit-details-marker {{ display:none; }}
