@@ -206,6 +206,7 @@ def render_page(cfg, pubs, posts, built):
         join = f' &middot; <a href="{esc(cfg["form_url"])}">add your substack</a>'
     else:
         join_box = ""
+    links = f'<p class="links"><a href="feed.xml">rss</a> &middot; <a href="writers.opml">opml</a>{join}</p>'
     return f"""<!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -218,6 +219,7 @@ h1 {{ font-size:1.6rem; font-weight:normal; margin:0; }}
 .tag {{ margin:4px 0 0; font-style:italic; }}
 a {{ color:inherit; }}
 a:hover {{ color:#b3261e; }}
+.links {{ margin:16px 0 0; font:.78rem/1.6 ui-monospace, Menlo, Consolas, monospace; color:#666; }}
 .pick {{ margin:22px 0 4px; font-size:.95rem; }}
 .pick summary {{ cursor:pointer; list-style:none; display:inline-block; border-bottom:1px solid currentColor; }}
 .pick summary::-webkit-details-marker {{ display:none; }}
@@ -236,7 +238,7 @@ a:hover {{ color:#b3261e; }}
 .day {{ font:.78rem/1.9 ui-monospace, Menlo, Consolas, monospace; color:#888; }}
 .who {{ color:#666; }}
 .hidden {{ display:none; }}
-.join {{ margin-top:44px; }}
+.join {{ margin:18px 0 24px; }}
 .join label {{ display:block; font-style:italic; margin-bottom:6px; }}
 .join div {{ display:flex; gap:8px; }}
 .join input {{ flex:1; min-width:0; font:inherit; font-size:1rem; padding:6px 8px; border:1px solid #111; border-radius:0; background:transparent; color:inherit; }}
@@ -244,7 +246,7 @@ a:hover {{ color:#b3261e; }}
 .join .msg {{ font:.78rem ui-monospace, Menlo, Consolas, monospace; color:#666; min-height:1.2em; margin:6px 0 0; }}
 footer {{ margin-top:28px; padding-top:10px; border-top:1px solid #111; font:.78rem/1.6 ui-monospace, Menlo, Consolas, monospace; color:#666; }}
 @media (prefers-color-scheme: dark) {{
-  body {{ background:#111; color:#ddd; }} .who, footer {{ color:#999; }} footer {{ border-color:#ddd; }}
+  body {{ background:#111; color:#ddd; }} .who, footer, .links {{ color:#999; }} footer {{ border-color:#ddd; }}
   .month, a:hover {{ color:#ff8a80; }} .pick .clear {{ color:#999; }}
   .join input, .join button {{ border-color:#ddd; }} .join button {{ background:#ddd; color:#111; }}
   .pick .menu {{ border-color:#ddd; }}
@@ -253,11 +255,12 @@ footer {{ margin-top:28px; padding-top:10px; border-top:1px solid #111; font:.78
 <body><div class="wrap">
 <h1>{title}</h1>
 {tagline}
+{links}
+{join_box}
 <details class="pick"><summary>Reading: everyone</summary>
 <div class="menu">{boxes}<button class="clear" type="button">show everyone</button></div></details>
 <main>{''.join(rows) or '<p>Nothing yet.</p>'}</main>
-{join_box}
-<footer>{len(names)} writers &middot; updated {esc(built.strftime('%b %d, %H:%M UTC'))} &middot; <a href="feed.xml">rss</a> &middot; <a href="writers.opml">opml</a>{join}</footer>
+<footer>{len(names)} writers &middot; updated {esc(built.strftime('%b %d, %H:%M UTC'))}</footer>
 </div>
 <script>
 const pick = document.querySelector('.pick'), sum = pick.querySelector('summary');
