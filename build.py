@@ -206,10 +206,11 @@ def render_page(cfg, pubs, posts, built):
         join = f' &middot; <a href="{esc(cfg["form_url"])}">add your substack</a>'
     else:
         join_box = ""
-    links = (f'<p class="links">Each post below links straight to its original Substack page. '
-              f'This page is also an <a href="feed.xml">rss feed</a>{join}. '
-              f'Copy the link and paste it into your favorite reader app (I use NetNewsWire). '
-              f"Or, if you'd rather follow each writer separately, add everyone at once with this "
+    links = (f'<p class="links">Each post below links straight to its original Substack page.</p>'
+              f'<p class="links">This page is also an <a href="feed.xml">rss feed</a>{join}. '
+              f'Copy the link and paste it into your favorite reader app (I use NetNewsWire).</p>'
+              f'<p class="links">'
+              f"Alternatively, if you'd rather follow each writer separately, add everyone at once with this "
               f'<a href="writers.opml">opml file</a>.</p>')
     return f"""<!DOCTYPE html>
 <html lang="en"><head>
