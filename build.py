@@ -206,7 +206,8 @@ def render_page(cfg, pubs, posts, built):
         join = f' &middot; <a href="{esc(cfg["form_url"])}">add your substack</a>'
     else:
         join_box = ""
-    links = f'<p class="links">This page is also an <a href="feed.xml">rss feed</a>{join}.</p>'
+    links = (f'<p class="links">This page is also an <a href="feed.xml">rss feed</a>{join}. '
+              f'Or add everyone at once with this <a href="writers.opml">opml file</a>.</p>')
     return f"""<!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
