@@ -1,6 +1,6 @@
 # Olive Tree Writing Club feed
 
-A static site that merges the writing club's Substack RSS feeds into one page, one combined RSS feed (`docs/feed.xml`) and an OPML file (`docs/writers.opml`). A GitHub Action (`.github/workflows/build.yml`) runs `build.py` every 3 hours, commits `docs/` and `data/`, and GitHub Pages serves `docs/`.
+A static site that merges the writing club's Substack RSS feeds into one page and one combined RSS feed (`docs/feed.xml`). A GitHub Action (`.github/workflows/build.yml`) runs `build.py` every 3 hours, commits `docs/` and `data/`, and GitHub Pages serves `docs/`.
 
 ## How it works
 - `config.json`: title, tagline, the list of feeds, and the sign-up form settings (`form_post_url`, `form_entry`, `sheet_csv_url`).
@@ -9,6 +9,7 @@ A static site that merges the writing club's Substack RSS feeds into one page, o
 - The "paste your Substack" box POSTs to Google Forms' `formResponse` with `mode: 'no-cors'` (no response is readable; success can only be checked in the Sheet).
 - The writer filter is a `<details>` checklist; the selection is saved in localStorage.
 - Substack returns 403 to GitHub Actions' IP ranges, so feed fetches (not the Sheet CSV fetch) go through `worker/relay.js`, a Cloudflare Worker, when env `RELAY_URL`/`RELAY_KEY` are set. Unset, `fetch()` goes direct — that's what local runs do. See `worker/relay.js` for deploy notes.
+- No OPML/per-writer-feed export, intentionally: each writer's own Substack feed ships full post content, so subscribing to it directly (instead of clicking through from this page or the teaser-only `feed.xml`) costs that writer a page view. Don't re-add an OPML export without raising this tradeoff first.
 
 ## Constraints
 - Python standard library only. No dependencies.

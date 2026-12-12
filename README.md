@@ -1,13 +1,18 @@
 # Olive Tree Writing Club feed
 
-One page, one RSS feed and one OPML file with every post from the group's Substacks.
+One page and one combined RSS feed with every post from the group's Substacks.
 A GitHub Action rebuilds it every 3 hours. No server to run, no cost.
 
 **What it publishes** (in `docs/`, served by GitHub Pages):
 
 - `index.html`: posts newest first, with buttons to filter by writer
-- `feed.xml`: one combined RSS feed for reader apps (latest 50 posts)
-- `writers.opml`: every writer's feed, to import into a reader in one go
+- `feed.xml`: one combined RSS feed for reader apps (latest 50 posts) — a teaser only
+  (title + short blurb) per post, so reading it still means clicking through to the
+  writer's own Substack page
+
+There's deliberately no OPML/per-writer-feed export: that would let people subscribe to
+each writer's native Substack feed directly, which ships full post content inline and
+cuts down the page views each writer gets from people actually visiting their site.
 
 `data/posts.json` keeps every post it has ever seen, so the archive grows past
 the roughly 20 posts each Substack feed holds.

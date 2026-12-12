@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Merge a writing group's Substack feeds into one page, one RSS feed and one OPML file.
+"""Merge a writing group's Substack feeds into one page and one combined RSS feed.
 
 Standard library only. Run:  python build.py
 Writers come from config.json ("feeds") plus, optionally, approved rows of a
@@ -208,10 +208,7 @@ def render_page(cfg, pubs, posts, built):
         join_box = ""
     links = (f'<p class="links">Each post below links straight to its original Substack page.</p>'
               f'<p class="links">This page is also an <a href="feed.xml">rss feed</a>{join}. '
-              f'Copy the link and paste it into your favorite reader app (I use NetNewsWire).</p>'
-              f'<p class="links">'
-              f"Alternatively, if you'd rather follow each writer separately, add everyone at once with this "
-              f'<a href="writers.opml">opml file</a>.</p>')
+              f'Copy the link and paste it into your favorite reader app (I use NetNewsWire).</p>')
     return f"""<!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -320,16 +317,6 @@ def render_rss(cfg, posts, built, limit=50):
     return b'<?xml version="1.0" encoding="UTF-8"?>\n' + ET.tostring(rss, encoding="utf-8")
 
 
-def render_opml(cfg, pubs):
-    o = ET.Element("opml", {"version": "2.0"})
-    ET.SubElement(ET.SubElement(o, "head"), "title").text = cfg.get("title", "Writing Group")
-    group = ET.SubElement(ET.SubElement(o, "body"), "outline", {"text": cfg.get("title", "Writing Group")})
-    for p in sorted(pubs, key=lambda p: p["name"].lower()):
-        ET.SubElement(group, "outline", {"type": "rss", "text": p["name"], "title": p["name"],
-                                         "xmlUrl": p["feed"], "htmlUrl": p["link"]})
-    return b'<?xml version="1.0" encoding="UTF-8"?>\n' + ET.tostring(o, encoding="utf-8")
-
-
 # ---------- main ----------
 
 def main():
@@ -371,8 +358,6 @@ def main():
         f.write(render_page(cfg, pubs, posts, built))
     with open(os.path.join(OUT, "feed.xml"), "wb") as f:
         f.write(render_rss(cfg, posts, built))
-    with open(os.path.join(OUT, "writers.opml"), "wb") as f:
-        f.write(render_opml(cfg, pubs))
     open(os.path.join(OUT, ".nojekyll"), "w").close()
     print(f"built {len(posts)} posts from {len(pubs)} writers; {len(failed)} failed")
     # Fail the run only if everything failed (e.g. network outage), so one bad feed never blocks updates.
