@@ -206,9 +206,19 @@ def render_page(cfg, pubs, posts, built):
         join = f' &middot; <a href="{esc(cfg["form_url"])}">add your substack</a>'
     else:
         join_box = ""
-    links = (f'<p class="links">Each post below links straight to its original Substack page.</p>'
-              f'<p class="links">This page is also an <a href="feed.xml">rss feed</a>{join}. '
-              f'Copy the link and paste it into your favorite reader app (I use NetNewsWire).</p>')
+    links = (f'<p class="links">The Substack feed is getting algorithmic. This is my attempt to cut '
+              f"through the noise, so we can more easily discover and read each other's writing.</p>"
+              f'<p class="links">Substack publishes an RSS feed for every publication containing its '
+              f'most recent posts (you can see yours by adding "/feed" to your publication URL). You can '
+              f"paste someone's RSS feed link into an RSS reader app to read their posts in your own feed "
+              f"(I use NetNewsWire). The thing I don't like about that for Substack is it does not "
+              f"contribute to the view metrics Substack tracks for a publication. My lightweight solution "
+              f'to this is creating this page.</p>'
+              f"<p class=\"links\">This page is constructed by subscribing to everyone's RSS feed, but "
+              f"hyperlinking to everyone's post. I created an RSS feed of this page, so that if you copy "
+              f"and paste it into your reader, you can see a feed of people's posts that hyperlink back to "
+              f'the original. You can copy and paste <a href="feed.xml">this link</a> into your '
+              f'favorite reader app. Alternatively, you can just use this page{join}.</p>')
     return f"""<!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
