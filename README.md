@@ -16,10 +16,14 @@ the roughly 20 posts each Substack feed holds.
 
 1. Make a new GitHub repo and upload these files (keep the `.github` folder).
 2. **Settings → Actions → General → Workflow permissions:** pick *Read and write*.
-3. **Actions tab → Build feed site → Run workflow.** The first build takes about a minute.
-4. **Settings → Pages:** Source *Deploy from a branch*, branch `main`, folder `/docs`.
+3. **Deploy the fetch relay** (Substack returns 403 to GitHub Actions' IP ranges, so feeds are fetched through a small Cloudflare Worker instead of directly):
+   - At [dash.cloudflare.com](https://dash.cloudflare.com) (free account), **Workers & Pages → Create → Create Worker**, and paste in the contents of `worker/relay.js`. Deploy it.
+   - In the Worker's **Settings → Variables and Secrets**, add a secret named `RELAY_KEY` — any long random string.
+   - In the repo, **Settings → Secrets and variables → Actions → New secret**, add `RELAY_URL` (the Worker's `https://....workers.dev` address) and `RELAY_KEY` (the same value you just set in Cloudflare).
+4. **Actions tab → Build feed site → Run workflow.** The first build takes about a minute.
+5. **Settings → Pages:** Source *Deploy from a branch*, branch `main`, folder `/docs`.
    The site is at `https://<you>.github.io/<repo>/`.
-5. Put that address in `site_url` in `config.json`.
+6. Put that address in `site_url` in `config.json`.
 
 ## Letting people add themselves
 

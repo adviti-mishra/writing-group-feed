@@ -26,6 +26,8 @@ jobs:
       - run: python build.py
         env:
           SHEET_CSV_URL: ${{ secrets.SHEET_CSV_URL }}
+          RELAY_URL: ${{ secrets.RELAY_URL }}
+          RELAY_KEY: ${{ secrets.RELAY_KEY }}
       - name: Commit if changed
         run: |
           git config user.name "feed-bot"

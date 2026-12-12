@@ -16,12 +16,17 @@ import sys
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
-from urllib.parse import urlparse
+from urllib.parse import quote, urlparse
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "docs")
 ARCHIVE = os.path.join(ROOT, "data", "posts.json")
 UA = "Mozilla/5.0 (writing-group-feed; +https://github.com)"
+# Substack blocks requests from GitHub Actions' IP ranges with a 403. When
+# set, feed fetches go through a small Cloudflare Worker relay instead (see
+# worker/relay.js); unset (e.g. running locally), feeds are fetched directly.
+RELAY_URL = os.environ.get("RELAY_URL", "")
+RELAY_KEY = os.environ.get("RELAY_KEY", "")
 NS = {
     "content": "http://purl.org/rss/1.0/modules/content/",
     "dc": "http://purl.org/dc/elements/1.1/",
@@ -35,8 +40,13 @@ def load_config():
         return json.load(f)
 
 
-def fetch(url, timeout=20):
-    req = urllib.request.Request(url, headers={"User-Agent": UA})
+def fetch(url, timeout=20, via_relay=False):
+    headers = {"User-Agent": UA}
+    target = url
+    if via_relay and RELAY_URL and url.startswith("http"):
+        target = f"{RELAY_URL}?url={quote(url, safe='')}"
+        headers["X-Relay-Key"] = RELAY_KEY
+    req = urllib.request.Request(target, headers=headers)
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return r.read()
 
@@ -315,7 +325,7 @@ def main():
     pubs, failed = [], []
     for url in feeds:
         try:
-            pub, posts = parse_feed(fetch(url), url)
+            pub, posts = parse_feed(fetch(url, via_relay=True), url)
         except Exception as e:
             failed.append(url)
             print(f"! {url}: {e}", file=sys.stderr)

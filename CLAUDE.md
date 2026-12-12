@@ -8,6 +8,7 @@ A static site that merges the writing club's Substack RSS feeds into one page, o
 - `data/posts.json` archives every post ever seen, keyed by link, so the archive outlives each feed's roughly 20-item window. Posts from writers no longer listed are dropped.
 - The "paste your Substack" box POSTs to Google Forms' `formResponse` with `mode: 'no-cors'` (no response is readable; success can only be checked in the Sheet).
 - The writer filter is a `<details>` checklist; the selection is saved in localStorage.
+- Substack returns 403 to GitHub Actions' IP ranges, so feed fetches (not the Sheet CSV fetch) go through `worker/relay.js`, a Cloudflare Worker, when env `RELAY_URL`/`RELAY_KEY` are set. Unset, `fetch()` goes direct — that's what local runs do. See `worker/relay.js` for deploy notes.
 
 ## Constraints
 - Python standard library only. No dependencies.
