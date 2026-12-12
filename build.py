@@ -206,7 +206,7 @@ def render_page(cfg, pubs, posts, built):
         join = f' &middot; <a href="{esc(cfg["form_url"])}">add your substack</a>'
     else:
         join_box = ""
-    links = f'<p class="links"><a href="feed.xml">rss</a> &middot; <a href="writers.opml">opml</a>{join}</p>'
+    links = f'<p class="links">This page is also an <a href="feed.xml">rss feed</a>{join}.</p>'
     return f"""<!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -219,7 +219,7 @@ h1 {{ font-size:1.6rem; font-weight:normal; margin:0; }}
 .tag {{ margin:4px 0 0; font-style:italic; }}
 a {{ color:inherit; }}
 a:hover {{ color:#b3261e; }}
-.links {{ margin:16px 0 0; font:.78rem/1.6 ui-monospace, Menlo, Consolas, monospace; color:#666; }}
+.links {{ margin:16px 0 0; font-style:italic; color:#666; }}
 .pick {{ margin:22px 0 4px; font-size:.95rem; }}
 .pick summary {{ cursor:pointer; list-style:none; display:inline-block; border-bottom:1px solid currentColor; }}
 .pick summary::-webkit-details-marker {{ display:none; }}
