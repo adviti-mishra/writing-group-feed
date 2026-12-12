@@ -92,10 +92,13 @@ REMOVE_VALUES = {"no", "n", "remove", "opt-out", "opt out", "optout", "stop"}
 def sheet_feeds(csv_url):
     """(approved, opted_out) Substack URLs from a published Google Sheet (CSV).
 
-    Same box, same "Approved" column, in both directions: typing one of
-    APPROVE_VALUES adds a row's URL; typing one of REMOVE_VALUES (an existing
-    member pasting their own link to ask out) excludes it, overriding both a
-    config.json listing and a prior approval.
+    Two ways to opt out, both gated by the same "Approved" column meaning
+    "confirmed": a dedicated opt-out question/column (its header has "opt" or
+    "leave" in it) if the form has one, or - always available as a fallback -
+    an existing member pasting their own link into the join box and the admin
+    typing a REMOVE_VALUES entry (e.g. "remove") instead of "yes". Either way
+    it excludes that URL even if it's hardcoded in config.json's feeds or was
+    previously approved.
     """
     if not csv_url:
         return [], []
@@ -108,17 +111,27 @@ def sheet_feeds(csv_url):
     if not rows:
         return [], []
     head = [h.strip().lower() for h in rows[0]]
-    url_col = next((i for i, h in enumerate(head) if "substack" in h or "url" in h or "link" in h), None)
+    leave_col = next((i for i, h in enumerate(head) if "opt" in h or "leave" in h), None)
+    url_col = next((i for i, h in enumerate(head)
+                     if i != leave_col and ("substack" in h or "url" in h or "link" in h)), None)
     ok_col = next((i for i, h in enumerate(head) if "approved" in h), None)
     if url_col is None or ok_col is None:
         print("! sheet needs a Substack/URL column and an 'Approved' column", file=sys.stderr)
         return [], []
     approved, opted_out = [], []
     for r in rows[1:]:
-        if len(r) <= max(url_col, ok_col):
+        if len(r) <= max(i for i in (url_col, ok_col, leave_col) if i is not None):
             continue
         status = r[ok_col].strip().lower()
-        if status in APPROVE_VALUES:
+        confirmed = status in APPROVE_VALUES
+        leave_url = r[leave_col].strip() if leave_col is not None and len(r) > leave_col else ""
+        if leave_url:
+            if confirmed:
+                opted_out.append(leave_url)
+            continue  # this row answered the opt-out question, not the join one
+        if not r[url_col].strip():
+            continue
+        if confirmed:
             approved.append(r[url_col])
         elif status in REMOVE_VALUES:
             opted_out.append(r[url_col])
@@ -221,6 +234,12 @@ def render_page(cfg, pubs, posts, built):
         join = f' &middot; <a href="{esc(cfg["form_url"])}">add your substack</a>'
     else:
         join_box = ""
+    leave_box = ""
+    if cfg.get("form_post_url") and cfg.get("leave_form_entry"):
+        leave_box = f"""<form class="join leave" data-action="{esc(cfg['form_post_url'])}" data-entry="{esc(cfg['leave_form_entry'])}">
+<label for="leave">Want out? Paste your Substack here:</label>
+<div><input id="leave" type="text" inputmode="url" autocomplete="off" placeholder="yourname.substack.com" required><button>Remove</button></div>
+<p class="msg" aria-live="polite"></p></form>"""
     links = (f'<p class="links">“I hate algorithmic feeds, but want to easily discover and support '
               f'Substack posts written by Olive Tree members”</p>'
               f'<p class="links">Here is a lightweight attempt to cut through the noise.</p>'
@@ -294,6 +313,7 @@ footer {{ margin-top:28px; padding-top:10px; border-top:1px solid #111; font:.78
 {tagline}
 {links}
 {join_box}
+{leave_box}
 <details class="pick"><summary>Reading: everyone</summary>
 <div class="menu">{boxes}<button class="clear" type="button">show everyone</button></div></details>
 <main>{''.join(rows) or '<p>Nothing yet.</p>'}</main>
@@ -317,17 +337,19 @@ boxes.forEach(b => b.addEventListener('change', () => apply(true)));
 pick.querySelector('.clear').addEventListener('click', () => {{ boxes.forEach(b => b.checked = false); apply(true); pick.open = false; }});
 try {{ const saved = JSON.parse(localStorage.getItem('picked') || '[]'); boxes.forEach(b => b.checked = saved.includes(b.value)); }} catch (e) {{}}
 apply(false);
-const join = document.querySelector('.join');
-if (join) join.addEventListener('submit', async e => {{
+document.querySelectorAll('.join').forEach(join => join.addEventListener('submit', async e => {{
   e.preventDefault();
   const input = join.querySelector('input'), msg = join.querySelector('.msg'), v = input.value.trim();
   if (!/^(https?:\/\/)?[\w.-]+\.[a-z]{{2,}}(\/\S*)?$/i.test(v) && !/substack\.com\/@\w+/i.test(v)) {{ msg.textContent = "That doesn't look like a link."; return; }}
   msg.textContent = 'Sending…';
   try {{
     await fetch(join.dataset.action, {{ method: 'POST', mode: 'no-cors', body: new URLSearchParams({{ [join.dataset.entry]: v }}) }});
-    input.value = ''; msg.textContent = "Got it. You'll show up here once it's approved.";
+    input.value = '';
+    msg.textContent = join.classList.contains('leave')
+      ? "Got it. You'll be removed once it's confirmed."
+      : "Got it. You'll show up here once it's approved.";
   }} catch (err) {{ msg.textContent = "Couldn't send. Try again in a minute."; }}
-}});
+}}));
 </script>
 </body></html>
 """
