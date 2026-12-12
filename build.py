@@ -208,8 +208,7 @@ def render_page(cfg, pubs, posts, built):
         join_box = ""
     links = (f'<p class="links">“I hate algorithmic feeds, but want to easily discover and support '
               f'Substack posts written by Olive Tree members”</p>'
-              f'<p class="links">In my opinion: Substack is starting to feel algorithmic. Here is my '
-              f'lightweight attempt to cut through the noise.</p>'
+              f'<p class="links">Here is my lightweight attempt to cut through the noise.</p>'
               f'<details class="about"><summary>What is this?</summary>'
               f'<p class="links">This page is a feed that’s continually updated with links to Substack '
               f'posts by Olive Tree members. This way, you can discover writing here and support them on '
