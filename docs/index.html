@@ -10,6 +10,7 @@ h1 { font-size:1.6rem; font-weight:normal; margin:0; }
 .tag { margin:4px 0 0; font-style:italic; }
 a { color:inherit; }
 a:hover { color:#b3261e; }
+.links { margin:16px 0 0; font:.78rem/1.6 ui-monospace, Menlo, Consolas, monospace; color:#666; }
 .pick { margin:22px 0 4px; font-size:.95rem; }
 .pick summary { cursor:pointer; list-style:none; display:inline-block; border-bottom:1px solid currentColor; }
 .pick summary::-webkit-details-marker { display:none; }
@@ -28,7 +29,7 @@ a:hover { color:#b3261e; }
 .day { font:.78rem/1.9 ui-monospace, Menlo, Consolas, monospace; color:#888; }
 .who { color:#666; }
 .hidden { display:none; }
-.join { margin-top:44px; }
+.join { margin:18px 0 24px; }
 .join label { display:block; font-style:italic; margin-bottom:6px; }
 .join div { display:flex; gap:8px; }
 .join input { flex:1; min-width:0; font:inherit; font-size:1rem; padding:6px 8px; border:1px solid #111; border-radius:0; background:transparent; color:inherit; }
@@ -36,7 +37,7 @@ a:hover { color:#b3261e; }
 .join .msg { font:.78rem ui-monospace, Menlo, Consolas, monospace; color:#666; min-height:1.2em; margin:6px 0 0; }
 footer { margin-top:28px; padding-top:10px; border-top:1px solid #111; font:.78rem/1.6 ui-monospace, Menlo, Consolas, monospace; color:#666; }
 @media (prefers-color-scheme: dark) {
-  body { background:#111; color:#ddd; } .who, footer { color:#999; } footer { border-color:#ddd; }
+  body { background:#111; color:#ddd; } .who, footer, .links { color:#999; } footer { border-color:#ddd; }
   .month, a:hover { color:#ff8a80; } .pick .clear { color:#999; }
   .join input, .join button { border-color:#ddd; } .join button { background:#ddd; color:#111; }
   .pick .menu { border-color:#ddd; }
@@ -45,6 +46,11 @@ footer { margin-top:28px; padding-top:10px; border-top:1px solid #111; font:.78r
 <body><div class="wrap">
 <h1>Olive Tree Writing Club</h1>
 
+<p class="links"><a href="feed.xml">rss</a> &middot; <a href="writers.opml">opml</a></p>
+<form class="join" data-action="https://docs.google.com/forms/d/e/1FAIpQLSdtvaawcofvtEt_0ypmYS28f2Ey71eTo5jSFjJ2Ry0rEj3q3Q/formResponse" data-entry="entry.500359599">
+<label for="sub">In the group? Paste your Substack here:</label>
+<div><input id="sub" type="text" inputmode="url" autocomplete="off" placeholder="yourname.substack.com" required><button>Add</button></div>
+<p class="msg" aria-live="polite"></p></form>
 <details class="pick"><summary>Reading: everyone</summary>
 <div class="menu"><label><input type="checkbox" value="chai and why"> chai and why</label><label><input type="checkbox" value="Furniture Coins"> Furniture Coins</label><label><input type="checkbox" value="Heather Metcalf"> Heather Metcalf</label><label><input type="checkbox" value="Not So Daily Dua"> Not So Daily Dua</label><label><input type="checkbox" value="Olive Tree Writing Club"> Olive Tree Writing Club</label><label><input type="checkbox" value="Rachit Kansal"> Rachit Kansal</label><label><input type="checkbox" value="Sahil’s Substack"> Sahil’s Substack</label><label><input type="checkbox" value="Samika Parab"> Samika Parab</label><label><input type="checkbox" value="saturn return"> saturn return</label><label><input type="checkbox" value="Simon"> Simon</label><label><input type="checkbox" value="Steph"> Steph</label><label><input type="checkbox" value="the bone folder"> the bone folder</label><label><input type="checkbox" value="Yana Kim"> Yana Kim</label><button class="clear" type="button">show everyone</button></div></details>
 <main><h2 class="month">December 2026</h2><a class="row" href="https://bonefolders.substack.com/p/you-can-go-anywhere" data-pub="the bone folder">
@@ -508,11 +514,7 @@ footer { margin-top:28px; padding-top:10px; border-top:1px solid #111; font:.78r
   <span><span class="t">A newsletter about energy production, systems theory, gender, and how not to be an awful person</span><span class="who"> — Park Bach</span></span>
   <img src="https://substackcdn.com/image/fetch/$s_!7NVv!,w_256,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fbucketeer-e05bbc84-baa3-437e-9518-adb32be77984.s3.amazonaws.com%2Fpublic%2Fimages%2F9acd03a0-2af1-419f-a52a-9b0111927fef_300x300.png" alt="" loading="lazy">
 </a></main>
-<form class="join" data-action="https://docs.google.com/forms/d/e/1FAIpQLSdtvaawcofvtEt_0ypmYS28f2Ey71eTo5jSFjJ2Ry0rEj3q3Q/formResponse" data-entry="entry.500359599">
-<label for="sub">In the group? Paste your Substack here:</label>
-<div><input id="sub" type="text" inputmode="url" autocomplete="off" placeholder="yourname.substack.com" required><button>Add</button></div>
-<p class="msg" aria-live="polite"></p></form>
-<footer>13 writers &middot; updated Dec 12, 15:39 UTC &middot; <a href="feed.xml">rss</a> &middot; <a href="writers.opml">opml</a></footer>
+<footer>13 writers &middot; updated Dec 12, 15:44 UTC</footer>
 </div>
 <script>
 const pick = document.querySelector('.pick'), sum = pick.querySelector('summary');
