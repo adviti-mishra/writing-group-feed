@@ -226,7 +226,7 @@ def render_page(cfg, pubs, posts, built):
     join = ""
     if cfg.get("form_post_url") and cfg.get("form_entry"):
         join_box = f"""<form class="join" data-action="{esc(cfg['form_post_url'])}" data-entry="{esc(cfg['form_entry'])}">
-<label for="sub">In the group? Paste your Substack here:</label>
+<label for="sub">Want to join?</label>
 <div><input id="sub" type="text" inputmode="url" autocomplete="off" placeholder="yourname.substack.com" required><button>Add</button></div>
 <p class="msg" aria-live="polite"></p></form>"""
     elif cfg.get("form_url"):
@@ -237,7 +237,7 @@ def render_page(cfg, pubs, posts, built):
     leave_box = ""
     if cfg.get("form_post_url") and cfg.get("leave_form_entry"):
         leave_box = f"""<form class="join leave" data-action="{esc(cfg['form_post_url'])}" data-entry="{esc(cfg['leave_form_entry'])}">
-<label for="leave">Want out? Paste your Substack here:</label>
+<label for="leave">Want out?</label>
 <div><input id="leave" type="text" inputmode="url" autocomplete="off" placeholder="yourname.substack.com" required><button>Remove</button></div>
 <p class="msg" aria-live="polite"></p></form>"""
     links = (f'<p class="links">“I hate algorithmic feeds, but want to easily discover and support '
